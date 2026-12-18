@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Ledger — a three-lane card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" aria-label="Ember Ledger card game">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <div>
+        <h1>Ember Ledger</h1>
+        <p>Three lanes. Four suits. One lantern left lit.</p>
+      </div>
+    </div>
+    <div id="turn-badge" class="turn-badge">Turn 1</div>
+    <div class="top-actions">
+      <button id="sound-toggle" type="button" title="Toggle sound (M)">Sound: on</button>
+      <button id="restart-top" type="button" title="Start a new duel (R)">New duel</button>
+    </div>
+  </header>
+
+  <section id="table-wrap">
+    <div id="table" aria-live="polite"></div>
+    <aside id="side-panel">
+      <section class="panel intent-panel">
+        <h2>Keeper's intent</h2>
+        <div id="intent"></div>
+      </section>
+      <section class="panel">
+        <h2>How a turn works</h2>
+        <ol class="howto">
+          <li>Pick a card in your hand, then a glowing lane.</li>
+          <li>Click your creature to flip Attack / Guard stance.</li>
+          <li>End the turn: every lane clashes at once.</li>
+        </ol>
+        <div class="suit-key">
+          <span class="suit ember">▲ Ember</span>
+          <span class="suit thorn">✦ Thorn</span>
+          <span class="suit tide">● Tide</span>
+          <span class="suit gilt">◆ Gilt</span>
+        </div>
+        <p class="cycle-note">Ember burns Thorn · Thorn drinks Tide · Tide douses Ember.
+        A winning suit strikes for +1. Two cards of one suit in a turn spark a chain.</p>
+      </section>
+      <section class="panel log-panel">
+        <h2>Duel ledger</h2>
+        <ol id="log"></ol>
+      </section>
+      <button id="end-turn" type="button">End turn — clash! <span>Enter</span></button>
+      <p class="keys-note">Keys: 1–7 pick a card · Q W E choose a lane · Enter end turn · R restart</p>
+    </aside>
+  </section>
+
+  <div id="overlay" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
